@@ -1,0 +1,33 @@
+from ex1 import TransformCreatureFactory, HealingCreatureFactory
+
+
+if __name__ == "__main__":
+    print("Testing Creature with healing capability")
+    fabrica1 = HealingCreatureFactory()
+    print(" base:")
+    cura_base = fabrica1.create_base()
+    print(cura_base.describe())
+    print(cura_base.attack())
+    print(cura_base.heal())
+    print(" evolved:")
+    cura_evoluida = fabrica1.create_evolved()
+    print(cura_evoluida.describe())
+    print(cura_evoluida.attack())
+    print(cura_evoluida.heal())
+
+    print("\nTesting Creature with transform capability")
+    fabrica2 = TransformCreatureFactory()
+    print(" base:")
+    transform_base = fabrica2.create_base()
+    print(transform_base.describe())
+    print(transform_base.attack())
+    print(transform_base.transform())
+    print(transform_base.attack())
+    print(transform_base.revert())
+    print(" evolved:")
+    transform_evoluida = fabrica2.create_evolved()
+    print(transform_evoluida.describe())
+    print(transform_evoluida.attack())
+    print(transform_evoluida.transform())
+    print(transform_evoluida.attack())
+    print(transform_evoluida.revert())

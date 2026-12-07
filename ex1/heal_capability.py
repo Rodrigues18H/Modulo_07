@@ -1,20 +1,18 @@
 import abc
-from ex0.creature import Creature
-from ex0.creature_Factory import CreatureFactory
 
 
-#HealCapability » capacidade de cura
-#heal » curar
+# HealCapability » capacidade de cura
+# heal » curar
 class HealCapability(abc.ABC):
     @abc.abstractmethod
-    def heal(self, target: str) -> None:
+    def heal(self) -> str:
         pass
 
 
-#TransformCapability » Capacidade de Transformação
+# TransformCapability » Capacidade de Transformação
 class TransformCapability(abc.ABC):
-    def __init__(self):
-        self.estado = True
+    def __init__(self) -> None:
+        self.estado = 0
 
     @abc.abstractmethod
     def transform(self) -> str:
