@@ -46,7 +46,7 @@ class Morphagon(Creature, TransformCapability):
 # Fábrica de Transformação de Criaturas
 class TransformCreatureFactory(CreatureFactory):
     def create_base(self) -> Shiftling:
-        return Shiftling("Shiftling", " Normal")
+        return Shiftling("Shiftling", "Normal")
 
     def create_evolved(self) -> Morphagon:
         return Morphagon("Morphagon", "Normal/Dragon")
