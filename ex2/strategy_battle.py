@@ -27,8 +27,11 @@ class NormalStrategy(BattleStrategy):
 
 class AggressiveStrategy(BattleStrategy):
     def act(self, creature: Creature) -> None:
-        if self.is_valid(creature) is False:
-            raise NotSuported(f"Invalid Creature '{creature.nome}' for this aggressive strategy")
+        if not isinstance(creature, TransformCapability):
+            raise NotSuported(
+                f"Invalid Creature '{creature.nome}' "
+                "for this aggressive strategy"
+                )
         print(creature.transform())
         print(creature.attack())
         print(creature.revert())
@@ -39,8 +42,11 @@ class AggressiveStrategy(BattleStrategy):
 
 class DefensiveStrategy(BattleStrategy):
     def act(self, creature: Creature) -> None:
-        if self.is_valid(creature) is False:
-            raise NotSuported(f"Invalid Creature '{creature.nome}' for this Defensive strategy")
+        if not isinstance(creature, HealCapability):
+            raise NotSuported(
+                f"Invalid Creature '{creature.nome}' "
+                "for this Defensive strategy"
+                )
         print(creature.attack())
         print(creature.heal())
 
